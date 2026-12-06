@@ -21,6 +21,31 @@ namespace TestCSharp.Migrations
 
             OracleModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("TestCSharp.Models.Categoria", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("NUMBER(10)")
+                        .HasColumnName("ID_CATEGORIA");
+
+                    OraclePropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Descricao")
+                        .HasMaxLength(150)
+                        .HasColumnType("NVARCHAR2(150)")
+                        .HasColumnName("DS_CATEGORIA");
+
+                    b.Property<string>("Nome")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("NVARCHAR2(50)")
+                        .HasColumnName("NM_CATEGORIA");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("T_TESTE_CATEGORIA");
+                });
+
             modelBuilder.Entity("TestCSharp.Models.Produto", b =>
                 {
                     b.Property<int>("Id")
